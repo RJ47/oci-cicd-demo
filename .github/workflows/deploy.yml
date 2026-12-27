@@ -31,7 +31,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/oci-cicd-demo:latest
+          tags: ghcr.io/rj47/oci-cicd-demo:latest
 
       # 4. SSH into Oracle Cloud VM & Deploy the New Container
       - name: Deploy to Oracle Cloud VM
@@ -41,7 +41,7 @@ jobs:
           username: ${{ secrets.OCI_USER }}
           key: ${{ secrets.OCI_SSH_KEY }}
           script: |
-            docker pull ghcr.io/${{ github.repository_owner }}/oci-cicd-demo:latest
+            docker pull ghcr.io/rj47/oci-cicd-demo:latest
             docker stop cicd-app || true
             docker rm cicd-app || true
-            docker run -d --name cicd-app --restart always -p 8090:80 ghcr.io/${{ github.repository_owner }}/oci-cicd-demo:latest
+            docker run -d --name cicd-app --restart always -p 8090:80 ghcr.io/rj47/oci-cicd-demo:latest
